@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family &middot; Matrimonial Matches &amp; Family Bonds</title>
+  <meta name="description" content="A modern bilingual (English/Amharic) matrimonial platform: find a same-faith match, build a detailed profile, connect families, and be introduced by a trusted matchmaker." />
+  <link rel="stylesheet" href="css/styles.css?v=46" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Crect width='120' height='130' rx='26' fill='%23F3EAE0'/%3E%3Cg fill='none' stroke='%236E5A43' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M62 22 V44'/%3E%3Cpath d='M45 96 V50 C45 45 47 43 53 43 C65 43 73 44 75 52 C77 60 75 70 75 78'/%3E%3Cpath d='M31 67 H57'/%3E%3Cpath d='M75 78 C75 71 83 69 88 74 C93 79 94 89 88 95 C82 101 73 98 71 90 C69 83 71 81 75 78 Z'/%3E%3C/g%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Full-screen zoom in/out background -->
+  <div class="bgzoom" id="bgZoom" aria-hidden="true"></div>
+
+  <!-- ===== Top announcement bar ===== -->
+  <div class="announce" id="announce">
+    <span class="announce__inner" data-en="&#128141; Ethiopia's trusted matrimonial &amp; family counselling service &mdash; find your match with confidence." data-am="&#128141; የኢትዮጵያ የታመነ የትዳርና የቤተሰብ ምክር አገልግሎት &mdash; ተዛማጅዎን በእምነት ያግኙ።">&#128141; Ethiopia's trusted matrimonial &amp; family counselling service &mdash; find your match with confidence.</span>
+  </div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <a class="brand" data-view="home">
+        <span class="brand__mark brand__logo" aria-hidden="true"><svg viewBox="0 0 120 130" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M62 22 V44"/><path d="M45 96 V50 C45 45 47 43 53 43 C65 43 73 44 75 52 C77 60 75 70 75 78"/><path d="M31 67 H57"/><path d="M75 78 C75 71 83 69 88 74 C93 79 94 89 88 95 C82 101 73 98 71 90 C69 83 71 81 75 78 Z"/></svg></span>
+        <span class="brand__name" data-en="Family" data-am="ቤተሰብ">Family</span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a id="mHome" class="nav__group--mobile" data-view="home" data-auth-only hidden data-en="Home" data-am="መነሻ">Home</a>
+        <span class="nav__group" id="navGuest">
+          <a data-view="home" data-en="Home" data-am="መነሻ">Home</a>
+          <a data-view="about" data-en="About" data-am="ስለ እኛ">About</a>
+          <a data-view="services" data-en="Our Services" data-am="አገልግሎቶቻችን">Our Services</a>
+          <a data-view="pricing" data-en="Pricing" data-am="ዋጋ">Pricing</a>
+          <a data-view="contact" data-en="Contact Us" data-am="አግኙን">Contact Us</a>
+        </span>
+        <span class="nav__group" id="navDash" hidden>
+          <a data-view="admin" class="role-admin" data-en="&#128736; Admin" data-am="&#128736; አስተዳዳሪ">&#128736; Admin</a>
+          <a data-view="matchmaker" class="role-mm" data-en="&#128100; Matchmaker" data-am="&#128100; አገናኝ">&#128100; Matchmaker</a>
+          <a data-view="matches" class="role-couple" data-en="Matches" data-am="ተዛማጆች">Matches</a>
+          <a data-view="mymatch" class="role-couple" data-en="My Match" data-am="የኔ ተዛማጅ">My Match</a>
+          <a data-view="requests" id="navRequests" class="role-couple"><span data-en="Requests" data-am="ጥያቄዎች">Requests</span> <span class="nav-badge" id="requestsBadge" hidden>0</span></a>
+          <a data-view="appointments" class="role-any" data-en="&#128197; Appointments" data-am="&#128197; ቀጠሮዎች">&#128197; Appointments</a>
+          <a data-view="family" class="role-couple" data-en="My Family" data-am="ቤተሰቤ">My Family</a>
+          <a data-view="connections" class="role-couple" data-en="Connections" data-am="ግንኙነቶች">Connections</a>
+          <a data-view="pricing" class="role-couple" data-en="Plans" data-am="ዕቅዶች">Plans</a>
+        </span>
+        <span class="nav__group nav__group--mobile" id="navMobileExtra" data-auth-only hidden>
+          <a id="mFav" class="role-couple" data-en="&#10084; Favourites" data-am="&#10084; ተወዳጆች">&#10084; Favourites</a>
+          <a id="mSent" class="role-couple" data-en="&#9733; Interests sent" data-am="&#9733; የላኩት ፍላጎቶች">&#9733; Interests sent</a>
+        </span>
+      </nav>
+      <div class="nav__actions">
+        <button class="lang-letter" id="langToggle" title="Switch language" aria-label="Switch language">አ</button>
+        <button class="icon-btn" id="interestsBtn" title="Love interests you sent" aria-label="Love interests you sent" data-auth-only hidden>
+          &#9733; <span class="badge badge--float" id="interestBadge" hidden>0</span>
+        </button>
+        <div class="notif" id="notif" data-auth-only hidden>
+          <button class="icon-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+            &#128276; <span class="badge badge--float" id="notifBadge" hidden>0</span>
+          </button>
+          <div class="notif__pop" id="notifPop" hidden>
+            <div class="notif__head"><span data-en="Notifications" data-am="ማሳወቂያዎች">Notifications</span></div>
+            <div class="notif__list" id="notifList"></div>
+          </div>
+        </div>
+        <button class="icon-btn" id="messagesBtn" title="Messages" aria-label="Messages" data-auth-only hidden>
+          &#128172; <span class="badge badge--float" id="msgBadge" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="shortlistBtn" title="Favourites" aria-label="Favourites" data-auth-only hidden>
+          &#10084; <span class="badge badge--float" id="shortlistCount" hidden>0</span>
+        </button>
+        <button class="profile-btn" id="loginBtn" title="Sign in" aria-label="Sign in">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+        </button>
+        <div class="usermenu" id="userMenu" hidden>
+          <button class="usermenu__trigger" id="userMenuBtn" aria-haspopup="true" aria-expanded="false"></button>
+          <div class="usermenu__pop" id="userMenuPop" hidden>
+            <div class="usermenu__caret"></div>
+            <a data-view="matchmaker" class="role-mm" data-en="&#128100; Matchmaker dashboard" data-am="&#128100; የአገናኝ ዳሽቦርድ">&#128100; Matchmaker dashboard</a>
+            <a data-view="appointments" class="role-any" data-en="&#128197; Appointments" data-am="&#128197; ቀጠሮዎች">&#128197; Appointments</a>
+            <button id="membershipBtn" class="role-couple" data-en="&#128081; Membership" data-am="&#128081; አባልነት">&#128081; Membership</button>
+            <a data-view="mymatch" class="role-couple" data-en="My Matches" data-am="የኔ ተዛማጆች">My Matches</a>
+            <a data-view="family" class="role-couple" data-en="My Family" data-am="ቤተሰቤ">My Family</a>
+            <a data-view="motd" id="menuMotd" class="role-couple" data-en="&#128152; Match of the Day" data-am="&#128152; የዕለቱ ተዛማጅ">&#128152; Match of the Day</a>
+            <a data-view="likes" id="menuLikes" class="role-couple"><span data-en="&#128149; Who likes you" data-am="&#128149; ማን ወደዳችሁ">&#128149; Who likes you</span> <span class="menu-badge" id="menuLikesBadge" hidden>0</span></a>
+            <a data-view="visitors" id="menuVisitors" class="role-couple"><span data-en="&#128064; Who viewed me" data-am="&#128064; ማን እንደተመለከተኝ">&#128064; Who viewed me</span> <span class="menu-badge" id="menuVisitorsBadge" hidden>0</span></a>
+            <button id="spotlightBtn" class="usermenu__spotlight role-couple" data-en="&#9889; Spotlight my profile" data-am="&#9889; ፕሮፋይሌን አጉላ">&#9889; Spotlight my profile</button>
+            <a data-view="pricing" id="goPremiumBtn" class="usermenu__premium role-couple" data-en="&#128081; Upgrade plan" data-am="&#128081; ዕቅድ አሻሽል">&#128081; Upgrade plan</a>
+            <button id="editProfileBtn" data-en="Edit profile" data-am="ፕሮፋይል አስተካክል">Edit profile</button>
+            <button id="logoutBtn" data-en="Sign out" data-am="ውጣ">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+  <!-- ===== HOME ===== -->
+  <section class="view view--active" id="view-home">
+    <div class="hero" id="hero">
+      <div class="hero__zoom"></div>
+      <div class="hero__heart" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal" data-en="Trusted by thousands of families" data-am="በሺዎች በሚቆጠሩ ቤተሰቦች የታመነ">Trusted by thousands of families</p>
+        <h1 class="hero__title reveal" data-en-html="Where two hearts<br /><span class='grad'>&amp; two families</span> unite" data-am-html="ሁለት ልቦችና<br /><span class='grad'>ሁለት ቤተሰቦች</span> የሚዋሃዱበት">Where two hearts<br /><span class="grad">&amp; two families</span> unite</h1>
+        <p class="hero__sub reveal" data-en="Find a meaningful, same-faith match, connect families, and be introduced by a trusted matchmaker &mdash; all in one beautiful place." data-am="ትርጉም ያለው፣ ተመሳሳይ-እምነት ተዛማጅ ያግኙ፣ ቤተሰቦችን ያገናኙ፣ በታመነ አገናኝ ይተዋወቁ &mdash; ሁሉም በአንድ ውብ ቦታ።">Find a meaningful, same-faith match, connect families, and be introduced by a trusted matchmaker &mdash; all in one beautiful place.</p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary" data-view="create" data-en="Create Your Profile" data-am="ፕሮፋይልዎን ይፍጠሩ">Create Your Profile</a>
+          <a class="btn btn--glass" data-view="matches" data-en="Browse Matches" data-am="ተዛማጆችን ይመልከቱ">Browse Matches</a>
+        </div>
+        <div class="hero__stats reveal">
+          <div class="stat"><span class="stat__num" data-count="25000">0</span><span class="stat__label" data-en="Members" data-am="አባላት">Members</span></div>
+          <div class="stat"><span class="stat__num" data-count="8400">0</span><span class="stat__label" data-en="Matches Made" data-am="የተፈጠሩ ትዳሮች">Matches Made</span></div>
+          <div class="stat"><span class="stat__num" data-count="1200">0</span><span class="stat__label" data-en="Families Joined" data-am="የተቀላቀሉ ቤተሰቦች">Families Joined</span></div>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">&#8595;</div>
+    </div>
+
+    <div class="section">
+      <div class="section__head reveal">
+        <h2 data-en="Everything you need, thoughtfully designed" data-am="የሚያስፈልግዎ ሁሉ፣ በጥንቃቄ የተነደፈ">Everything you need, thoughtfully designed</h2>
+        <p data-en="From first hello to family bonds &mdash; we cover the whole journey." data-am="ከመጀመሪያው ሰላምታ እስከ ቤተሰብ ትስስር &mdash; ሙሉ ጉዞውን እንሸፍናለን።">From first hello to family bonds &mdash; we cover the whole journey.</p>
+      </div>
+      <div class="features__grid features__grid--3">
+        <article class="feature reveal"><div class="feature__icon">&#127919;</div><h3 data-en="Compatibility &amp; Matching" data-am="ተስማሚነትና ማገናኘት">Compatibility &amp; Matching</h3><p data-en="Set your preferences and get ranked, same-faith matches with a compatibility score, reasons, and a Match of the Day &mdash; introduced by a dedicated matchmaker." data-am="ምርጫዎችዎን ያስቀምጡ እና በተስማሚነት ነጥብ፣ ምክንያቶችና የዕለቱ ተዛማጅ የተደረደሩ ተመሳሳይ-እምነት ተዛማጆችን ያግኙ &mdash; በተመደበ አገናኝ የሚተዋወቁ።">Set your preferences and get ranked, same-faith matches with a compatibility score, reasons, and a Match of the Day &mdash; introduced by a dedicated matchmaker.</p></article>
+        <article class="feature reveal"><div class="feature__icon">&#128106;</div><h3 data-en="Family Tree &amp; Connection" data-am="የቤተሰብ ሐረግና ግንኙነት">Family Tree &amp; Connection</h3><p data-en="Build a family tree with members' details, then link families together and view each other's tree once both sides approve." data-am="የቤተሰብ ሐረግ ከአባላት ዝርዝሮች ጋር ይገንቡ፣ ከዚያ ቤተሰቦችን ያገናኙና ሁለቱም ሲፈቅዱ የእርስ በርስ ሐረግ ይመልከቱ።">Build a family tree with members' details, then link families together and view each other's tree once both sides approve.</p></article>
+        <article class="feature reveal"><div class="feature__icon">&#127760;</div><h3 data-en="English &amp; Amharic" data-am="እንግሊዝኛና አማርኛ">English &amp; Amharic</h3><p data-en="Use the whole platform in English or Amharic &mdash; every page, form and message &mdash; and switch anytime with one tap." data-am="መላውን መድረክ በእንግሊዝኛ ወይም በአማርኛ ይጠቀሙ &mdash; እያንዳንዱ ገጽ፣ ቅጽና መልዕክት &mdash; በአንድ ንክኪ በማንኛውም ጊዜ ይቀይሩ።">Use the whole platform in English or Amharic &mdash; every page, form and message &mdash; and switch anytime with one tap.</p></article>
+      </div>
+    </div>
+    <!-- Members around the world (globe) -->
+    <div class="globe-section">
+      <div class="section__head reveal">
+        <h2 data-en="Our members around the world" data-am="አባሎቻችን በዓለም ዙሪያ">Our members around the world</h2>
+        <p data-en="Families connecting across countries and continents." data-am="በሀገራትና በአህጉራት መካከል የሚገናኙ ቤተሰቦች።">Families connecting across countries and continents.</p>
+      </div>
+      <div class="globe-wrap reveal">
+        <div class="globe" id="globe" aria-hidden="true"></div>
+        <div class="globe-stats" id="globeStats"></div>
+      </div>
+    </div>
+
+    <!-- Cute penguin love mascot — waddles around; tap it for a heart shower -->
+    <button class="mascot" id="mascot" type="button" aria-label="Give the penguin a hug" title="Tap me!">
+      <span class="mascot__bubble" aria-hidden="true">&#10084;</span>
+      <svg class="mascot__svg" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true">
+        <ellipse cx="40" cy="90" rx="20" ry="5" fill="rgba(0,0,0,0.12)"/>
+        <path d="M22 88 q-6 4 -1 6 h10 q3 -2 0 -6 z" fill="#ff9a3d"/>
+        <path d="M58 88 q6 4 1 6 h-10 q-3 -2 0 -6 z" fill="#ff9a3d"/>
+        <ellipse cx="40" cy="50" rx="26" ry="34" fill="#2b2b3a"/>
+        <ellipse cx="40" cy="56" rx="17" ry="26" fill="#fff"/>
+        <path d="M15 42 q-7 12 2 28 q4 -2 6 -10 q-6 -10 -8 -18 z" fill="#20202c"/>
+        <path d="M65 42 q7 12 -2 28 q-4 -2 -6 -10 q6 -10 8 -18 z" fill="#20202c"/>
+        <circle cx="32" cy="38" r="5.5" fill="#fff"/><circle cx="48" cy="38" r="5.5" fill="#fff"/>
+        <circle cx="33" cy="39" r="2.6" fill="#22222e"/><circle cx="47" cy="39" r="2.6" fill="#22222e"/>
+        <circle cx="26" cy="46" r="3.4" fill="#ff9db3" opacity="0.7"/><circle cx="54" cy="46" r="3.4" fill="#ff9db3" opacity="0.7"/>
+        <path d="M40 44 l-5 5 h10 z" fill="#ff9a3d"/>
+        <path d="M40 74 c-2-3-7-3-7 1 0 3 4 5 7 7 3-2 7-4 7-7 0-4-5-4-7-1z" fill="#e0447c"/>
+      </svg>
+    </button>
+
+    <div class="foot-cta reveal">
+      <h2 data-en="Ready to begin your journey?" data-am="ጉዞዎን ለመጀመር ዝግጁ ነዎት?">Ready to begin your journey?</h2>
+      <a class="btn btn--primary btn--lg" data-view="create" data-en="Create Your Profile" data-am="ፕሮፋይልዎን ይፍጠሩ">Create Your Profile</a>
+    </div>
+  </section>
+
+  <!-- ===== MATCHES ===== -->
+  <section class="view" id="view-matches">
+    <div class="page__head">
+      <h1 id="matchesTitle" data-en="Find your match" data-am="ተዛማጅዎን ያግኙ">Find your match</h1>
+      <p id="matchesSub" data-en="Explore verified profiles with powerful search and filters." data-am="የተረጋገጡ ፕሮፋይሎችን በኃይለኛ ፍለጋና ማጣሪያ ይመልከቱ።">Explore verified profiles with powerful search and filters.</p>
+    </div>
+    <div class="filters" id="matchFilters">
+      <div class="filters__search">
+        <input type="text" id="searchInput" data-en-ph="Search by name, city, profession, keywords..." data-am-ph="በስም፣ በከተማ፣ በሙያ፣ በቁልፍ ቃላት ይፈልጉ..." placeholder="Search by name, city, profession, keywords..." />
+      </div>
+      <select id="professionFilter"><option value="" data-en="Any Profession" data-am="ማንኛውም ሙያ">Any Profession</option></select>
+      <select id="countryFilter"><option value="" data-en="Any Country" data-am="ማንኛውም ሀገር">Any Country</option></select>
+      <select id="cityFilter"><option value="" data-en="Any City" data-am="ማንኛውም ከተማ">Any City</option></select>
+      <select id="communityFilter"><option value="" data-en="Any Community" data-am="ማንኛውም ማህበረሰብ">Any Community</option></select>
+      <div class="agefilter">
+        <label data-en="Age" data-am="ዕድሜ">Age</label>
+        <input type="number" id="ageMin" min="18" max="99" placeholder="18" />
+        <span>&ndash;</span>
+        <input type="number" id="ageMax" min="18" max="99" placeholder="99" />
+      </div>
+      <label class="chk"><input type="checkbox" id="verifiedFilter" /> <span data-en="Verified only" data-am="የተረጋገጡ ብቻ">Verified only</span></label>
+      <select id="sortSelect">
+        <option value="recent" data-en="Sort: Recent" data-am="ደርድር፦ የቅርብ ጊዜ">Sort: Recent</option>
+        <option value="age-asc" data-en="Age: Low to High" data-am="ዕድሜ፦ ከትንሽ ወደ ትልቅ">Age: Low to High</option>
+        <option value="age-desc" data-en="Age: High to Low" data-am="ዕድሜ፦ ከትልቅ ወደ ትንሽ">Age: High to Low</option>
+        <option value="name" data-en="Name: A&ndash;Z" data-am="ስም፦ ሀ&ndash;ፐ">Name: A&ndash;Z</option>
+      </select>
+      <button class="btn btn--ghost btn--sm" id="surpriseBtn" data-en="&#10024; Surprise me" data-am="&#10024; አስገራሚ">&#10024; Surprise me</button>
+      <button class="btn btn--ghost btn--sm" id="clearFilters" data-en="Clear" data-am="አጽዳ">Clear</button>
+    </div>
+    <div class="profiles" id="profilesGrid"></div>
+    <p class="empty" id="profilesEmpty" data-en="No profiles match your filters. Try adjusting them." data-am="ከማጣሪያዎችዎ ጋር የሚስማማ ፕሮፋይል የለም። ማስተካከል ይሞክሩ።" hidden>No profiles match your filters. Try adjusting them.</p>
+  </section>
+
+  <!-- ===== MY MATCH ===== -->
+  <section class="view" id="view-mymatch">
+    <div class="page__head">
+      <h1 data-en="My Match" data-am="የኔ ተዛማጅ">My Match</h1>
+      <p data-en="Tell us what matters to you and we'll rank your most compatible profiles." data-am="ለእርስዎ ምን አስፈላጊ እንደሆነ ይንገሩን፣ በጣም የሚስማሙ ፕሮፋይሎችዎን እናደራድራለን።">Tell us what matters to you and we'll rank your most compatible profiles.</p>
+    </div>
+    <div class="match__layout match__layout--noform" id="matchLayout">
+      <form class="card form" id="prefForm" hidden>
+        <h3 class="form__title" data-en="Your partner preferences" data-am="የትዳር አጋር ምርጫዎችዎ">Your partner preferences</h3>
+        <div class="field-row">
+          <div class="field"><label data-en="Age from" data-am="ከዕድሜ">Age from</label><input type="number" id="pfAgeMin" min="18" max="99" placeholder="26" /></div>
+          <div class="field"><label data-en="Age to" data-am="እስከ ዕድሜ">Age to</label><input type="number" id="pfAgeMax" min="18" max="99" placeholder="34" /></div>
+        </div>
+        <div class="field"><label data-en="Looking for" data-am="የሚፈልጉት">Looking for</label>
+          <select id="pfGender"><option value="" data-en="Any" data-am="ማንኛውም">Any</option><option value="Female" data-en="Bride" data-am="ሙሽሪት">Bride</option><option value="Male" data-en="Groom" data-am="ሙሽራ">Groom</option></select>
+        </div>
+        <div class="field"><label data-en="Preferred cities" data-am="ተመራጭ ከተሞች">Preferred cities</label><input type="text" id="pfCities" data-en-ph="Addis Ababa, Adama" data-am-ph="አዲስ አበባ፣ አዳማ" placeholder="Addis Ababa, Adama" /><small data-en="Comma separated" data-am="በኮማ ተለያይተው">Comma separated</small></div>
+        <div class="field"><label data-en="Communities" data-am="ማህበረሰቦች">Communities</label><input type="text" id="pfCommunities" data-en-ph="Amhara, Oromo" data-am-ph="አማራ፣ ኦሮሞ" placeholder="Amhara, Oromo" /><small data-en="Comma separated" data-am="በኮማ ተለያይተው">Comma separated</small></div>
+        <div class="field"><label data-en="Professions" data-am="ሙያዎች">Professions</label><input type="text" id="pfProfessions" data-en-ph="Teacher, Engineer" data-am-ph="መምህር፣ መሐንዲስ" placeholder="Teacher, Engineer" /><small data-en="Keywords, comma separated" data-am="ቁልፍ ቃላት፣ በኮማ ተለያይተው">Keywords, comma separated</small></div>
+        <button type="submit" class="btn btn--primary btn--full" data-en="Update Matches" data-am="ተዛማጆችን አዘምን">Update Matches</button>
+      </form>
+      <div class="match__results">
+        <div class="match__meta"><h3 id="matchCount" data-en="Your top matches" data-am="የላቁ ተዛማጆችዎ">Your top matches</h3></div>
+        <div class="profiles" id="matchGrid"></div>
+        <p class="empty" id="matchEmpty" data-en="No matches yet. Adjust your preferences to widen the search." data-am="እስካሁን ተዛማጅ የለም። ፍለጋውን ለማስፋት ምርጫዎችዎን ያስተካክሉ።" hidden>No matches yet. Adjust your preferences to widen the search.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MY FAMILY ===== -->
+  <section class="view" id="view-family">
+    <div class="page__head">
+      <h1 data-en="My Family" data-am="ቤተሰቤ">My Family</h1>
+      <p data-en="Add your family members, their professions, photos and details. A complete family builds trust." data-am="የቤተሰብዎን አባላት ከሙያቸው፣ ፎቶቻቸውና ዝርዝሮቻቸው ጋር ያክሉ። ሙሉ ቤተሰብ መተማመንን ይገነባል።">Add your family members, their professions, photos and details. A complete family builds trust.</p>
+    </div>
+    <div class="family__layout" id="familyLayout">
+      <form class="card form" id="familyForm">
+        <h3 class="form__title" data-en="Add a family member" data-am="የቤተሰብ አባል ያክሉ">Add a family member</h3>
+        <div class="photofield">
+          <div class="photofield__preview" id="fmPhotoPreview">&#128100;</div>
+          <div>
+            <label class="btn btn--ghost btn--sm"><span data-en="Upload photo" data-am="ፎቶ ይስቀሉ">Upload photo</span><input type="file" id="fmPhoto" accept="image/*" hidden /></label>
+            <small class="photofield__hint" data-en="JPG/PNG, up to 4MB" data-am="JPG/PNG፣ እስከ 4MB">JPG/PNG, up to 4MB</small>
+          </div>
+        </div>
+        <div class="field"><label data-en="Full name" data-am="ሙሉ ስም">Full name</label><input type="text" id="fmName" required data-en-ph="e.g. Anita Sharma" data-am-ph="ለምሳሌ አበበ ከበደ" placeholder="e.g. Anita Sharma" /></div>
+        <div class="field-row">
+          <div class="field"><label data-en="Relation" data-am="ዝምድና">Relation</label>
+            <select id="fmRelation" required><option value="" data-en="Select" data-am="ይምረጡ">Select</option><option value="Father" data-en="Father" data-am="አባት">Father</option><option value="Mother" data-en="Mother" data-am="እናት">Mother</option><option value="Brother" data-en="Brother" data-am="ወንድም">Brother</option><option value="Sister" data-en="Sister" data-am="እህት">Sister</option><option value="Grandfather" data-en="Grandfather" data-am="ወንድ አያት">Grandfather</option><option value="Grandmother" data-en="Grandmother" data-am="ሴት አያት">Grandmother</option><option value="Uncle" data-en="Uncle" data-am="አጎት">Uncle</option><option value="Aunt" data-en="Aunt" data-am="አክስት">Aunt</option><option value="Cousin" data-en="Cousin" data-am="የአጎት/አክስት ልጅ">Cousin</option><option value="Spouse" data-en="Spouse" data-am="የትዳር አጋር">Spouse</option><option value="Other" data-en="Other" data-am="ሌላ">Other</option></select>
+          </div>
+          <div class="field"><label data-en="Age" data-am="ዕድሜ">Age</label><input type="number" id="fmAge" min="0" max="120" placeholder="54" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label data-en="Profession" data-am="ሙያ">Profession</label><input type="text" id="fmProfession" data-en-ph="Doctor" data-am-ph="ሐኪም" placeholder="Doctor" /></div>
+          <div class="field"><label data-en="Company / Org" data-am="ድርጅት">Company / Org</label><input type="text" id="fmCompany" data-en-ph="City Hospital" data-am-ph="የከተማ ሆስፒታል" placeholder="City Hospital" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label data-en="City" data-am="ከተማ">City</label><input type="text" id="fmCity" data-en-ph="Addis Ababa" data-am-ph="አዲስ አበባ" placeholder="Addis Ababa" /></div>
+          <div class="field"><label data-en="Contact" data-am="አድራሻ/ስልክ">Contact</label><input type="text" id="fmContact" data-en-ph="Phone or email" data-am-ph="ስልክ ወይም ኢሜይል" placeholder="Phone or email" /></div>
+        </div>
+        <div class="field"><label data-en="Notes" data-am="ማስታወሻ">Notes</label><textarea id="fmNotes" rows="2" data-en-ph="Anything else worth sharing..." data-am-ph="ሌላ ማካፈል የሚፈልጉት..." placeholder="Anything else worth sharing..."></textarea></div>
+        <button type="submit" class="btn btn--primary btn--full" data-en="+ Add Member" data-am="+ አባል ጨምር">&#43; Add Member</button>
+      </form>
+      <div class="family__list">
+        <div class="family__meta"><h3 id="familyName" data-en="My Family" data-am="ቤተሰቤ">My Family</h3></div>
+        <div class="famtree" id="famTree"></div>
+        <div class="members" id="membersGrid"></div>
+        <p class="empty" id="membersEmpty" data-en="No family members yet. Add your first one on the left!" data-am="እስካሁን የቤተሰብ አባል የለም። የመጀመሪያውን በግራ በኩል ያክሉ!">No family members yet. Add your first one on the left!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="view" id="view-about">
+    <div class="page__head">
+      <h1 data-en="About Family" data-am="ስለ Family">About Family</h1>
+      <p data-en="A trusted marriage and family counselling service, bringing hearts and families together." data-am="ልቦችንና ቤተሰቦችን አንድ ላይ የሚያገናኝ የታመነ የትዳርና የቤተሰብ ምክር አገልግሎት።">A trusted marriage and family counselling service, bringing hearts and families together.</p>
+    </div>
+    <div class="prose">
+      <p data-en="Family helps individuals and families find compatible life partners through verified profiles, intelligent compatibility matching, and family-to-family connections. We are built on trust, privacy and respect for the values that matter to you." data-am="Family በተረጋገጡ ፕሮፋይሎች፣ በብልህ የተስማሚነት ማጣጣምና በቤተሰብ-ለ-ቤተሰብ ግንኙነት አማካኝነት ግለሰቦችና ቤተሰቦች ተስማሚ የትዳር አጋር እንዲያገኙ ይረዳል። በመተማመን፣ በግላዊነትና ለእርስዎ አስፈላጊ የሆኑ እሴቶችን በማክበር ላይ ተመስርተናል።">Family helps individuals and families find compatible life partners through verified profiles, intelligent compatibility matching, and family-to-family connections.</p>
+      <div class="about-stats">
+        <div class="about-stat"><span class="stat__num" data-count="25000">0</span><span data-en="Members" data-am="አባላት">Members</span></div>
+        <div class="about-stat"><span class="stat__num" data-count="8400">0</span><span data-en="Matches Made" data-am="የተፈጠሩ ትዳሮች">Matches Made</span></div>
+        <div class="about-stat"><span class="stat__num" data-count="40">0</span><span data-en="Countries" data-am="ሀገራት">Countries</span></div>
+      </div>
+      <div class="values">
+        <div class="value"><div class="feature__icon">&#128274;</div><h3 data-en="Privacy first" data-am="ግላዊነት ቅድሚያ">Privacy first</h3><p data-en="Your details are visible only to people you approve." data-am="ዝርዝሮችዎ የሚታዩት ለፈቀዱላቸው ሰዎች ብቻ ነው።">Your details are visible only to people you approve.</p></div>
+        <div class="value"><div class="feature__icon">&#9989;</div><h3 data-en="Verified profiles" data-am="የተረጋገጡ ፕሮፋይሎች">Verified profiles</h3><p data-en="Real people, real families, verified for trust." data-am="እውነተኛ ሰዎች፣ እውነተኛ ቤተሰቦች፣ ለመተማመን የተረጋገጡ።">Real people, real families, verified for trust.</p></div>
+        <div class="value"><div class="feature__icon">&#128106;</div><h3 data-en="Family-centred" data-am="ቤተሰብ-ተኮር">Family-centred</h3><p data-en="Families connect with families — the way it should be." data-am="ቤተሰቦች ከቤተሰቦች ጋር ይገናኛሉ — እንደሚገባው።">Families connect with families — the way it should be.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIVACY POLICY ===== -->
+  <section class="view" id="view-privacy">
+    <div class="page__head">
+      <h1 data-en="Privacy Policy" data-am="የግላዊነት ፖሊሲ">Privacy Policy</h1>
+      <p data-en="Your trust matters. This explains what we collect, how we use it, and the control you have." data-am="እምነትዎ ዋጋ አለው። ይህ ምን እንደምንሰበስብ፣ እንዴት እንደምንጠቀምበትና ያለዎትን ቁጥጥር ያብራራል።">Your trust matters. This explains what we collect, how we use it, and the control you have.</p>
+    </div>
+    <div class="prose legal">
+      <p class="legal__meta" data-en="Last updated: 7 August 2026" data-am="መጨረሻ የተሻሻለው፡ ነሐሴ 1 2018 ዓ.ም (7 August 2026)">Last updated: 7 August 2026</p>
+
+      <h2 data-en="1. Who we are" data-am="1. እኛ ማን ነን">1. Who we are</h2>
+      <p data-en="Family is a bilingual matrimonial and family-connection service based in Addis Ababa, Ethiopia. We help individuals and families find compatible life partners while keeping personal details private by default." data-am="እንተዋወቅ በአዲስ አበባ፣ ኢትዮጵያ የሚገኝ የሁለት ቋንቋ የትዳርና የቤተሰብ ማገናኛ አገልግሎት ነው። ግላዊ መረጃዎን በነባሪነት በመጠበቅ ግለሰቦችና ቤተሰቦች ተስማሚ የትዳር አጋር እንዲያገኙ እንረዳለን።">Family is a bilingual matrimonial and family-connection service based in Addis Ababa, Ethiopia. We help individuals and families find compatible life partners while keeping personal details private by default.</p>
+
+      <h2 data-en="2. Information we collect" data-am="2. የምንሰበስበው መረጃ">2. Information we collect</h2>
+      <ul>
+        <li data-en-html="<b>Account details</b> — your name, email and password (stored only as an encrypted hash), gender and age." data-am-html="<b>የመለያ ዝርዝሮች</b> — ስም፣ ኢሜይል እና የይለፍ ቃል (በተመሰጠረ ሃሽ ብቻ የሚቀመጥ)፣ ጾታ እና ዕድሜ።"><b>Account details</b> — your name, email and password (stored only as an encrypted hash), gender and age.</li>
+        <li data-en-html="<b>Profile information</b> — the details you add in the profile wizard (background, education, work, values and partner preferences) and any photo you upload." data-am-html="<b>የፕሮፋይል መረጃ</b> — በፕሮፋይል ማዘጋጃው ውስጥ የሚጨምሯቸው ዝርዝሮች (ዳራ፣ ትምህርት፣ ሥራ፣ እሴቶችና የአጋር ምርጫዎች) እና የሚጭኑት ፎቶ።"><b>Profile information</b> — the details you add in the profile wizard (background, education, work, values and partner preferences) and any photo you upload.</li>
+        <li data-en-html="<b>Family information</b> — relatives you add to your family profile." data-am-html="<b>የቤተሰብ መረጃ</b> — ወደ የቤተሰብ ፕሮፋይልዎ የሚጨምሯቸው ዘመዶች።"><b>Family information</b> — relatives you add to your family profile.</li>
+        <li data-en-html="<b>Activity</b> — interests you send or receive, family connections, shortlists, messages, poll answers and profile views." data-am-html="<b>እንቅስቃሴ</b> — የሚልኩት ወይም የሚቀበሉት ፍላጎት፣ የቤተሰብ ግንኙነቶች፣ የተመረጡ ዝርዝሮች፣ መልዕክቶች፣ የሕዝበ ውሳኔ መልሶችና የፕሮፋይል እይታዎች።"><b>Activity</b> — interests you send or receive, family connections, shortlists, messages, poll answers and profile views.</li>
+      </ul>
+
+      <h2 data-en="3. How we use your information" data-am="3. መረጃዎን እንዴት እንጠቀማለን">3. How we use your information</h2>
+      <p data-en="We use your information to create your profile, calculate compatibility matches, deliver notifications, arrange matchmaker appointments and the guided course, and keep the service secure. Matching is computed entirely on our own server — we do not send your data to any external AI service." data-am="መረጃዎን ፕሮፋይልዎን ለመፍጠር፣ የተስማሚነት ተዛማጆችን ለማስላት፣ መልዕክቶችንና ማሳወቂያዎችን ለማድረስ፣ እንደ የዕለቱ ተዛማጅና ምናባዊ ቀጠሮ ያሉ ባህሪያትን ለማስኬድ እና አገልግሎቱን ደህንነቱ የተጠበቀ ለማድረግ እንጠቀማለን። ማጣጣምና የውይይት ጥቆማዎች ሙሉ በሙሉ በራሳችን አገልጋይ ላይ ይሰላሉ — መረጃዎን ወደ ማንኛውም ውጫዊ AI አገልግሎት አንልክም።">We use your information to create your profile, calculate compatibility matches, deliver notifications, arrange matchmaker appointments and the guided course, and keep the service secure. Matching is computed entirely on our own server — we do not send your data to any external AI service.</p>
+
+      <h2 data-en="4. Who can see your information" data-am="4. መረጃዎን ማን ማየት ይችላል">4. Who can see your information</h2>
+      <p data-en="Privacy is on by default. Other members see only a basic profile card until an interest between you is accepted. Your detailed profile, photo gallery and family become visible to another member only after one of you accepts a love request — and then to that person only. Your email and password are never shown to anyone." data-am="ግላዊነት በነባሪነት የበራ ነው። ሌሎች አባላት በመካከላችሁ ያለ ፍላጎት እስኪቀበል ድረስ መሠረታዊ የፕሮፋይል ካርድ ብቻ ያያሉ። ዝርዝር ፕሮፋይልዎ፣ የፎቶ ማዕከለ-ስዕላትዎና ቤተሰብዎ ለሌላ አባል የሚታዩት አንዳችሁ የፍቅር ጥያቄ ከተቀበላችሁ በኋላ ብቻ ነው — ያውም ለዚያ ሰው ብቻ። ኢሜይልዎና የይለፍ ቃልዎ ለማንም አይታዩም።">Privacy is on by default. Other members see only a basic profile card until an interest between you is accepted. Your detailed profile, photo gallery and family become visible to another member only after one of you accepts a love request — and then to that person only. Your email and password are never shown to anyone.</p>
+
+      <h2 data-en="5. Sharing with third parties" data-am="5. ከሦስተኛ ወገኖች ጋር ማጋራት">5. Sharing with third parties</h2>
+      <p data-en="We do not sell your data and we do not share it for advertising. The only external service that may receive data is our payment provider (PayPal), and only the information needed to process a Premium payment you choose to make. We may disclose information if required by law." data-am="ውሂብዎን አንሸጥም እና ለማስታወቂያ አናጋራም። ውሂብ ሊቀበል የሚችለው ብቸኛው ውጫዊ አገልግሎት የክፍያ አቅራቢያችን (PayPal) ሲሆን፣ ያውም እርስዎ ለመፈጸም የመረጡትን የፕሪሚየም ክፍያ ለማካሄድ የሚያስፈልገውን መረጃ ብቻ ነው። በሕግ ከተጠየቅን መረጃ ልንገልጽ እንችላለን።">We do not sell your data and we do not share it for advertising. The only external service that may receive data is our payment provider (PayPal), and only the information needed to process a Premium payment you choose to make. We may disclose information if required by law.</p>
+
+      <h2 data-en="6. Storage & security" data-am="6. ማከማቻ እና ደህንነት">6. Storage &amp; security</h2>
+      <p data-en="Passwords are protected with bcrypt hashing and are never stored in plain text. Sessions use signed tokens. Uploaded photos are limited to images up to 4 MB. Data is stored in a secure database. While no online service can promise perfect security, we take reasonable measures to protect your information." data-am="የይለፍ ቃላት በbcrypt ሃሺንግ የተጠበቁ ናቸው እና በጭራሽ በግልጽ ጽሑፍ አይቀመጡም። ክፍለ-ጊዜዎች የተፈረሙ ቶከኖችን ይጠቀማሉ። የተጫኑ ፎቶዎች እስከ 4 ሜባ ምስሎች ብቻ የተገደቡ ናቸው። ውሂብ ደህንነቱ በተጠበቀ የውሂብ ጎታ ውስጥ ይቀመጣል። ምንም የመስመር ላይ አገልግሎት ፍጹም ደህንነትን ማረጋገጥ ባይችልም፣ መረጃዎን ለመጠበቅ ተገቢ እርምጃዎችን እንወስዳለን።">Passwords are protected with bcrypt hashing and are never stored in plain text. Sessions use signed tokens. Uploaded photos are limited to images up to 4 MB. Data is stored in a secure database. While no online service can promise perfect security, we take reasonable measures to protect your information.</p>
+
+      <h2 data-en="7. Cookies & local storage" data-am="7. ኩኪዎችና አካባቢያዊ ማከማቻ">7. Cookies &amp; local storage</h2>
+      <p data-en="We use your browser's local storage only for essentials: to keep you signed in (your session token) and to remember your language choice. We do not use third-party advertising or tracking cookies." data-am="የአሳሽዎን የlocal storage ለአስፈላጊ ነገሮች ብቻ እንጠቀማለን፡ እርስዎን በመለያ ውስጥ ለማቆየት (የክፍለ-ጊዜ ቶከንዎ) እና የቋንቋ ምርጫዎን ለማስታወስ። የሦስተኛ ወገን ማስታወቂያ ወይም መከታተያ ኩኪዎችን አንጠቀምም።">We use your browser's local storage only for essentials: to keep you signed in (your session token) and to remember your language choice. We do not use third-party advertising or tracking cookies.</p>
+
+      <h2 data-en="8. Your rights & choices" data-am="8. መብቶችዎና ምርጫዎችዎ">8. Your rights &amp; choices</h2>
+      <ul>
+        <li data-en-html="<b>Access & edit</b> — view and update your details anytime from Edit profile." data-am-html="<b>ማግኘትና ማስተካከል</b> — ማንኛውም ጊዜ ከ«ፕሮፋይል አስተካክል» ዝርዝሮችዎን ይመልከቱና ያዘምኑ።"><b>Access &amp; edit</b> — view and update your details anytime from Edit profile.</li>
+        <li data-en-html="<b>Delete</b> — delete your account permanently; this also removes your family, connections, interests and messages." data-am-html="<b>መሰረዝ</b> — መለያዎን በቋሚነት ይሰርዙ፤ ይህ ቤተሰብዎን፣ ግንኙነቶችዎን፣ ፍላጎቶችዎንና መልዕክቶችዎን ያስወግዳል።"><b>Delete</b> — delete your account permanently; this also removes your family, connections, interests and messages.</li>
+        <li data-en-html="<b>Control visibility</b> — you decide who unlocks your full profile by accepting or declining interests." data-am-html="<b>ታይነትን መቆጣጠር</b> — ፍላጎቶችን በመቀበል ወይም ባለመቀበል ማን ሙሉ ፕሮፋይልዎን እንደሚከፍት እርስዎ ይወስናሉ።"><b>Control visibility</b> — you decide who unlocks your full profile by accepting or declining interests.</li>
+      </ul>
+
+      <h2 data-en="9. Children" data-am="9. ሕፃናት">9. Children</h2>
+      <p data-en="Family is for adults seeking marriage and is not intended for anyone under 18. Please do not use the service if you are under 18." data-am="እንተዋወቅ ለጋብቻ ለሚፈልጉ ጎልማሶች የተዘጋጀ ሲሆን ከ18 ዓመት በታች ለሆነ ማንም አልታሰበም። ከ18 ዓመት በታች ከሆኑ አገልግሎቱን አይጠቀሙ።">Family is for adults seeking marriage and is not intended for anyone under 18. Please do not use the service if you are under 18.</p>
+
+      <h2 data-en="10. Changes to this policy" data-am="10. የዚህ ፖሊሲ ለውጦች">10. Changes to this policy</h2>
+      <p data-en="We may update this policy as the service evolves. Significant changes will be reflected here with a new date at the top." data-am="አገልግሎቱ ሲያድግ ይህን ፖሊሲ ልናዘምን እንችላለን። ጉልህ ለውጦች እዚህ ላይ በአዲስ ቀን ከላይ ይንጸባረቃሉ።">We may update this policy as the service evolves. Significant changes will be reflected here with a new date at the top.</p>
+
+      <h2 data-en="11. Contact us" data-am="11. ያግኙን">11. Contact us</h2>
+      <p data-en="Questions about your privacy? Email hello@entewawek.example or call +251 900 000 000, or reach us via the Contact page." data-am="ስለ ግላዊነትዎ ጥያቄ አለዎት? hello@entewawek.example ይላኩ ወይም +251 900 000 000 ይደውሉ፣ ወይም በ«አግኙን» ገጽ በኩል ያግኙን።">Questions about your privacy? Email hello@entewawek.example or call +251 900 000 000, or reach us via the Contact page.</p>
+    </div>
+  </section>
+
+  <!-- ===== HELP CENTER ===== -->
+  <section class="view" id="view-help">
+    <div class="page__head">
+      <h1 data-en="Help Center" data-am="የእገዛ ማዕከል">Help Center</h1>
+      <p data-en="Answers to common questions. Tap a question to expand it." data-am="ለተለመዱ ጥያቄዎች መልሶች። ለማስፋት ጥያቄውን ይንኩ።">Answers to common questions. Tap a question to expand it.</p>
+    </div>
+    <div class="prose help">
+      <h2 data-en="Getting started" data-am="መጀመር">Getting started</h2>
+      <details class="faq"><summary data-en="How do I create an account?" data-am="መለያ እንዴት እፈጥራለሁ?">How do I create an account?</summary>
+        <p data-en="Tap the profile icon (top right) or Get Started, choose Create account, and fill in your name, email, password, gender and age. Then continue through the profile wizard — your progress is saved as a draft so you can finish later." data-am="ከላይ በስተቀኝ ያለውን የፕሮፋይል አዶ ወይም «ጀምር» ይንኩ፣ «መለያ ፍጠር» ይምረጡ፣ ስም፣ ኢሜይል፣ የይለፍ ቃል፣ ጾታና ዕድሜ ይሙሉ። ከዚያ በፕሮፋይል ማዘጋጃው ይቀጥሉ — እድገትዎ እንደ ረቂቅ ስለሚቀመጥ በኋላ መጨረስ ይችላሉ።">Tap the profile icon (top right) or Get Started, choose Create account, and fill in your name, email, password, gender and age. Then continue through the profile wizard — your progress is saved as a draft so you can finish later.</p></details>
+      <details class="faq"><summary data-en="How do I switch between English and Amharic?" data-am="በእንግሊዝኛና በአማርኛ መካከል እንዴት እቀያይራለሁ?">How do I switch between English and Amharic?</summary>
+        <p data-en="Tap the አ / A letter button in the top bar at any time. The whole app switches instantly and remembers your choice." data-am="ማንኛውም ጊዜ ከላይ ባለው አሞሌ ውስጥ ያለውን የ«አ / A» ፊደል ቁልፍ ይንኩ። መተግበሪያው ሙሉ በሙሉ ወዲያውኑ ይቀየራል እና ምርጫዎን ያስታውሳል።">Tap the አ / A letter button in the top bar at any time. The whole app switches instantly and remembers your choice.</p></details>
+
+      <h2 data-en="Matches & profiles" data-am="ተዛማጆችና ፕሮፋይሎች">Matches &amp; profiles</h2>
+      <details class="faq"><summary data-en="How are my matches chosen?" data-am="ተዛማጆቼ እንዴት ይመረጣሉ?">How are my matches chosen?</summary>
+        <p data-en="We compare your partner preferences (age, gender, cities, communities, professions) with each member and give a 0–100% compatibility score with the reasons. You only see the opposite gender of your own religion, and people you've matched with appear at the top." data-am="የአጋር ምርጫዎችዎን (ዕድሜ፣ ጾታ፣ ከተሞች፣ ማህበረሰቦች፣ ሙያዎች) ከእያንዳንዱ አባል ጋር አነጻጽረን ከ0–100% የተስማሚነት ነጥብ ከምክንያቶቹ ጋር እንሰጣለን። ተቃራኒ ጾታን ብቻ ያያሉ፣ የተዛመዷቸው ሰዎችም ከላይ ይታያሉ።">We compare your partner preferences (age, gender, cities, communities, professions) with each member and give a 0–100% compatibility score with the reasons. You only see the opposite gender of your own religion, and people you've matched with appear at the top.</p></details>
+      <details class="faq"><summary data-en="What is Match of the Day?" data-am="የዕለቱ ተዛማጅ ምንድን ነው?">What is Match of the Day?</summary>
+        <p data-en="Open the avatar menu → Match of the Day to see one specially chosen member picked just for you. It stays the same all day and a countdown shows when tomorrow's pick arrives." data-am="ከአቫታር ምናሌ → «የዕለቱ ተዛማጅ» ይክፈቱ፣ ለእርስዎ የተመረጠ አንድ አባል ያዩ። ቀኑን ሙሉ ተመሳሳይ ሆኖ ይቆያል፣ የቆጣሪውም የነገ ምርጫ መቼ እንደሚደርስ ያሳያል።">Open the avatar menu → Match of the Day to see one specially chosen member picked just for you. It stays the same all day and a countdown shows when tomorrow's pick arrives.</p></details>
+      <details class="faq"><summary data-en="How do I get verified?" data-am="እንዴት እረጋገጣለሁ?">How do I get verified?</summary>
+        <p data-en="Request the Verified badge from your profile. A verified badge helps other members trust that you're genuine." data-am="ከፕሮፋይልዎ የ«የተረጋገጠ» ባጅ ይጠይቁ። የተረጋገጠ ባጅ ሌሎች አባላት እውነተኛ መሆንዎን እንዲያምኑ ይረዳል።">Request the Verified badge from your profile. A verified badge helps other members trust that you're genuine.</p></details>
+
+      <h2 data-en="Interests & requests" data-am="ፍላጎቶችና ጥያቄዎች">Interests &amp; requests</h2>
+      <details class="faq"><summary data-en="How do I show interest in someone?" data-am="በአንድ ሰው ላይ ፍላጎት እንዴት አሳያለሁ?">How do I show interest in someone?</summary>
+        <p data-en="Open their profile and tap Send Request (a love request) — this needs a Plus or Pro plan. They'll get a notification and can accept or decline from their Requests page." data-am="ፕሮፋይላቸውን ይክፈቱና «ፍላጎት ግለጽ» (የፍቅር ጥያቄ) ይንኩ። ማሳወቂያ ይደርሳቸዋል፣ ከ«ጥያቄዎች» ገጻቸውም መቀበል ወይም አለመቀበል ይችላሉ።">Open their profile and tap Send Request (a love request) — this needs a Plus or Pro plan. They'll get a notification and can accept or decline from their Requests page.</p></details>
+      <details class="faq"><summary data-en="Where do I accept or decline requests?" data-am="ጥያቄዎችን የት እቀበላለሁ ወይም እከለክላለሁ?">Where do I accept or decline requests?</summary>
+        <p data-en="On the Requests page (top nav). The notification bell only tells you what's happened — tap Open Requests to take action. Accepting showers hearts and unlocks full profiles for both of you." data-am="በ«ጥያቄዎች» ገጽ (ከላይ ባለው ዳሰሳ)። የማሳወቂያ ደወሉ የተከሰተውን ብቻ ይነግርዎታል — እርምጃ ለመውሰድ «ጥያቄዎችን ክፈት» ይንኩ። መቀበል ልቦችን ያዘንባል፣ ለሁለታችሁም ሙሉ ፕሮፋይሎችን ይከፍታል።">On the Requests page (top nav). The notification bell only tells you what's happened — tap Open Requests to take action. Accepting showers hearts and unlocks full profiles for both of you.</p></details>
+      <details class="faq"><summary data-en="When can I see someone's full profile?" data-am="የአንድን ሰው ሙሉ ፕሮፋይል መቼ ማየት እችላለሁ?">When can I see someone's full profile?</summary>
+        <p data-en="Full details, photos and family unlock only after an interest between you is accepted — then both of you can see each other's complete profile." data-am="ሙሉ ዝርዝሮች፣ ፎቶዎችና ቤተሰብ የሚከፈቱት በመካከላችሁ ያለ ፍላጎት ከተቀበለ በኋላ ብቻ ነው — ከዚያ ሁለታችሁም የእርስ በእርስ ሙሉ ፕሮፋይል ማየት ትችላላችሁ።">Full details, photos and family unlock only after an interest between you is accepted — then both of you can see each other's complete profile.</p></details>
+
+      <h2 data-en="Choosing, appointments & the guided course" data-am="መምረጥ፣ ቀጠሮዎችና የተመራ ኮርስ">Choosing, appointments &amp; the guided course</h2>
+      <details class="faq"><summary data-en="What happens after we match?" data-am="ከተዛመድን በኋላ ምን ይሆናል?">What happens after we match?</summary>
+        <p data-en="Either partner can Choose the other. Once you confirm, you're committed to each other exclusively — no one else can request either of you — and your matchmaker is notified to arrange a supervised in-person appointment." data-am="ሁለታችሁም አንዱ ሌላውን መምረጥ ይችላል። ካረጋገጡ በኋላ እርስ በርስ ብቻ ትጣመዳላችሁ — ሌላ ማንም ሊጠይቃችሁ አይችልም — አገናኛችሁም የአካል ቀጠሮ እንዲያዘጋጅ ይነገረዋል።">Either partner can Choose the other. Once you confirm, you're committed to each other exclusively — no one else can request either of you — and your matchmaker is notified to arrange a supervised in-person appointment.</p></details>
+      <details class="faq"><summary data-en="Can we chat with each other?" data-am="እርስ በርስ መወያየት እንችላለን?">Can we chat with each other?</summary>
+        <p data-en="Not directly — all contact is mediated. Once you're chosen, you can chat with your matchmaker for guidance (and during the guided course), but the platform has no open member-to-member chat and no social-media sharing." data-am="በቀጥታ አይደለም — ሁሉም ግንኙነት በአገናኝ በኩል ነው። ከተመረጡ በኋላ ለመመሪያ ከአገናኝዎ ጋር መወያየት ይችላሉ (እና በተመራ ኮርስ ጊዜ)፣ ነገር ግን መድረኩ ከአባል ወደ አባል ክፍት ውይይት ወይም የማህበራዊ ሚዲያ መጋራት የለውም።">Not directly — all contact is mediated. Once you're chosen, you can chat with your matchmaker for guidance (and during the guided course), but the platform has no open member-to-member chat and no social-media sharing.</p></details>
+      <details class="faq"><summary data-en="What is the guided Zoom course?" data-am="የተመራ የዙም ኮርስ ምንድን ነው?">What is the guided Zoom course?</summary>
+        <p data-en="A matchmaker-led course (2 Zoom classes/week for up to 2 months) where the matchmaker guides your conversation and shares documents, slides, videos and links. Any chosen couple can take it at any time; it becomes required if you haven't met in person within 3 months." data-am="በአገናኝ የሚመራ ኮርስ (በሳምንት 2 የዙም ክፍሎች እስከ 2 ወር) አገናኙ ውይይታችሁን የሚመራበትና ሰነዶች፣ ስላይዶች፣ ቪዲዮዎችና አገናኞች የሚያጋራበት። ማንኛውም የተመረጠ ጥንድ በማንኛውም ጊዜ ሊወስደው ይችላል፤ በ3 ወር ውስጥ በአካል ካልተገናኙ ግዴታ ይሆናል።">A matchmaker-led course (2 Zoom classes/week for up to 2 months) where the matchmaker guides your conversation and shares documents, slides, videos and links. Any chosen couple can take it at any time; it becomes required if you haven't met in person within 3 months.</p></details>
+
+      <h2 data-en="Membership & payment" data-am="አባልነትና ክፍያ">Membership &amp; payment</h2>
+      <details class="faq"><summary data-en="What do the plans include?" data-am="ዕቅዶቹ ምን ያካትታሉ?">What do the plans include?</summary>
+        <p data-en="Free lets you browse. Plus ($50/mo) lets you express interest and send requests. Pro ($70/mo) adds Match of the Day, Who viewed me, Who likes you, Spotlight, and appointment priority." data-am="ነፃ ማሰስ ያስችላል። ፕላስ ($50/ወር) ፍላጎት እንዲገልጹና ጥያቄ እንዲልኩ ያስችላል። ፕሮ ($70/ወር) የዕለቱ ተዛማጅ፣ ማን እንደተመለከተኝ፣ ማን ወደዳችሁ፣ ስፖትላይት እና የቀጠሮ ቅድሚያ ይጨምራል።">Free lets you browse. Plus ($50/mo) lets you express interest and send requests. Pro ($70/mo) adds Match of the Day, Who viewed me, Who likes you, Spotlight, and appointment priority.</p></details>
+      <details class="faq"><summary data-en="How do I pay?" data-am="እንዴት እከፍላለሁ?">How do I pay?</summary>
+        <p data-en="Membership and the guided course are paid securely with PayPal — you're redirected to PayPal to approve, then brought back once it's confirmed. Your plan stays active for the billing period." data-am="አባልነትና የተመራ ኮርስ በ PayPal በደህንነት ይከፈላሉ — ለማጽደቅ ወደ PayPal ይመራሉ፣ ከተረጋገጠ በኋላም ይመለሳሉ። ዕቅድዎ ለክፍያ ጊዜው ንቁ ሆኖ ይቆያል።">Membership and the guided course are paid securely with PayPal — you're redirected to PayPal to approve, then brought back once it's confirmed. Your plan stays active for the billing period.</p></details>
+
+      <h2 data-en="Troubleshooting" data-am="ችግር መፍታት">Troubleshooting</h2>
+      <details class="faq"><summary data-en="I updated but still see the old version" data-am="አዘምኜያለሁ ግን አሁንም አሮጌውን ስሪት አያለሁ">I updated but still see the old version</summary>
+        <p data-en="Do a hard refresh: on desktop press Ctrl/Cmd + Shift + R; on mobile pull down to refresh or close and reopen the tab." data-am="ጠንካራ ማደስ ያድርጉ፡ በዴስክቶፕ Ctrl/Cmd + Shift + R ይጫኑ፤ በሞባይል ለማደስ ወደ ታች ይጎትቱ ወይም ትሩን ዘግተው እንደገና ይክፈቱ።">Do a hard refresh: on desktop press Ctrl/Cmd + Shift + R; on mobile pull down to refresh or close and reopen the tab.</p></details>
+      <details class="faq"><summary data-en="Still need help?" data-am="አሁንም እገዛ ይፈልጋሉ?">Still need help?</summary>
+        <p data-en="Email hello@entewawek.example or call +251 900 000 000, or use the Contact page. We're based on Bole Road, Addis Ababa, Ethiopia." data-am="hello@entewawek.example ይላኩ ወይም +251 900 000 000 ይደውሉ፣ ወይም የ«አግኙን» ገጽን ይጠቀሙ። በቦሌ መንገድ፣ አዲስ አበባ፣ ኢትዮጵያ እንገኛለን።">Email hello@entewawek.example or call +251 900 000 000, or use the Contact page. We're based on Bole Road, Addis Ababa, Ethiopia.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="view" id="view-services">
+    <div class="page__head">
+      <h1 data-en="Our Services" data-am="አገልግሎቶቻችን">Our Services</h1>
+      <p data-en="Everything you need on the journey to marriage." data-am="ወደ ትዳር በሚደረገው ጉዞ የሚያስፈልግዎ ሁሉ።">Everything you need on the journey to marriage.</p>
+    </div>
+    <div class="services3">
+      <article class="svc">
+        <div class="svc__icon">&#128149;</div>
+        <h3 class="svc__title" data-en="Matchmaking &amp; Compatibility" data-am="ማገናኘትና ተስማሚነት">Matchmaking &amp; Compatibility</h3>
+        <p class="svc__lead" data-en="Find the right person — introduced and guided by a matchmaker, never left to chance." data-am="ትክክለኛውን ሰው ያግኙ — በአገናኝ የሚተዋወቁና የሚመሩ፣ በአጋጣሚ የማይተዉ።">Find the right person — introduced and guided by a matchmaker, never left to chance.</p>
+        <ul class="svc__list">
+          <li data-en="Verified brides and grooms across Ethiopia and the diaspora" data-am="በኢትዮጵያና በዲያስፖራ የተረጋገጡ ሙሽሮች">Verified brides and grooms across Ethiopia and the diaspora</li>
+          <li data-en="Strict same-faith matching within your own community" data-am="በራስዎ ማህበረሰብ ውስጥ ጥብቅ ተመሳሳይ-እምነት ማጣጣም">Strict same-faith matching within your own community</li>
+          <li data-en="Matches ranked by the preferences you set" data-am="ባስቀመጧቸው ምርጫዎች መሰረት የተደረደሩ ተዛማጆች">Matches ranked by the preferences you set</li>
+          <li data-en="A dedicated matchmaker introduces you and keeps it exclusive" data-am="የተመደበ አገናኝ ያስተዋውቅዎና ብቸኛ ያደርገዋል">A dedicated matchmaker introduces you and keeps it exclusive</li>
+          <li data-en="Match of the Day surfaces a fresh compatible profile daily" data-am="የዕለቱ ተዛማጅ በየቀኑ አዲስ ተስማሚ መገለጫ ያሳያል">Match of the Day surfaces a fresh compatible profile daily</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <div class="svc__icon">&#128106;</div>
+        <h3 class="svc__title" data-en="Family Connection &amp; Detailed Profiles" data-am="የቤተሰብ ግንኙነትና ዝርዝር መገለጫ">Family Connection &amp; Detailed Profiles</h3>
+        <p class="svc__lead" data-en="Marriage joins two families — so we put family at the centre of every profile." data-am="ትዳር ሁለት ቤተሰቦችን ያገናኛል — ስለዚህ ቤተሰብን በእያንዳንዱ መገለጫ መሃል እናደርጋለን።">Marriage joins two families — so we put family at the centre of every profile.</p>
+        <ul class="svc__list">
+          <li data-en="Rich profiles: faith, education, work, family and health in one place" data-am="ሙሉ መገለጫዎች፡ እምነት፣ ትምህርት፣ ስራ፣ ቤተሰብና ጤና በአንድ ቦታ">Rich profiles: faith, education, work, family and health in one place</li>
+          <li data-en="Birthplace and community shown so you know the background" data-am="የትውልድ ቦታና ማህበረሰብ ይታያል፣ ዳራውን እንዲያውቁ">Birthplace and community shown so you know the background</li>
+          <li data-en="Send family-to-family connection requests" data-am="ከቤተሰብ ወደ ቤተሰብ የግንኙነት ጥያቄ ይላኩ">Send family-to-family connection requests</li>
+          <li data-en="View each other's family tree once both sides approve" data-am="ሁለቱም ወገኖች ሲፈቅዱ የእርስ በርስ የቤተሰብ ሐረግ ይመልከቱ">View each other's family tree once both sides approve</li>
+          <li data-en="Privacy-first: locked details unlock only after a match" data-am="ግላዊነት ቅድሚያ፡ የተቆለፉ ዝርዝሮች ከተዛመዱ በኋላ ብቻ ይከፈታሉ">Privacy-first: locked details unlock only after a match</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <div class="svc__icon">&#129309;</div>
+        <h3 class="svc__title" data-en="Guided Counselling" data-am="የሚመራ ምክር">Guided Counselling</h3>
+        <p class="svc__lead" data-en="Support from a trusted middleman, from your very first meeting all the way to marriage." data-am="ከመጀመሪያ ስብሰባዎ እስከ ትዳር ድረስ ከታመነ አገናኝ የሚደረግ ድጋፍ።">Support from a trusted middleman, from your very first meeting all the way to marriage.</p>
+        <ul class="svc__list">
+          <li data-en="A matchmaker sets your in-person appointment and attends it" data-am="አገናኝ የአካል ቀጠሮዎን ያዘጋጅና ይገኛል">A matchmaker sets your in-person appointment and attends it</li>
+          <li data-en="Smart scheduling by priority and first-come-first-serve" data-am="በቅድሚያና በመጡበት ቅደም ተከተል ብልጥ መርሐ ግብር">Smart scheduling by priority and first-come-first-serve</li>
+          <li data-en="Optional guided Zoom course — 2 classes/week for up to 2 months" data-am="አማራጭ የሚመራ የዙም ኮርስ — በሳምንት 2 ክፍሎች እስከ 2 ወር">Optional guided Zoom course — 2 classes/week for up to 2 months</li>
+          <li data-en="Unlocks if you can't meet in person within 3 months" data-am="በ3 ወር ውስጥ በአካል መገናኘት ካልቻሉ ይከፈታል">Unlocks if you can't meet in person within 3 months</li>
+          <li data-en="Marriage and family guidance rooted in your values" data-am="በእሴቶችዎ ላይ የተመሰረተ የትዳርና የቤተሰብ ምክር">Marriage and family guidance rooted in your values</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="view" id="view-pricing">
+    <div class="page__head">
+      <h1 data-en="Membership plans" data-am="የአባልነት እቅዶች">Membership plans</h1>
+      <p data-en="Browse free. Choose Plus to express interest, or Pro for priority and premium features." data-am="በነጻ ያስሱ። ፍላጎት ለመግለጽ ፕላስ ይምረጡ፣ ወይም ለቅድሚያና ለተጨማሪ ገጽታዎች ፕሮ ይምረጡ።">Browse free. Choose Plus to express interest, or Pro for priority and premium features.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+  </section>
+
+  <!-- ===== REQUESTS INBOX (love + family) ===== -->
+  <section class="view" id="view-requests">
+    <div class="page__head">
+      <h1 data-en="&#128238; Requests" data-am="&#128238; ጥያቄዎች">&#128238; Requests</h1>
+      <p data-en="People who want to connect with you — accept a love interest to reveal your full profiles, or accept a family to link up." data-am="ከእርስዎ ጋር መገናኘት የሚፈልጉ ሰዎች — ሙሉ ፕሮፋይል ለመግለጥ ፍቅርን ይቀበሉ፣ ወይም ለመገናኘት ቤተሰብን ይቀበሉ።">People who want to connect with you — accept a love interest to reveal your full profiles, or accept a family to link up.</p>
+    </div>
+    <div class="conn2">
+      <div class="conn2__section" id="reqLoveWrap">
+        <h3 class="conn2__title"><span data-en="&#128149; Love requests" data-am="&#128149; የፍቅር ጥያቄዎች">&#128149; Love requests</span> <span class="pill" id="reqLoveCount">0</span></h3>
+        <div class="profiles" id="reqLove"></div>
+        <p class="empty" id="reqLoveEmpty" data-en="No love requests right now." data-am="አሁን የፍቅር ጥያቄ የለም።" hidden>No love requests right now.</p>
+      </div>
+      <div class="conn2__section" id="reqFamWrap">
+        <h3 class="conn2__title"><span data-en="&#128106; Family connection requests" data-am="&#128106; የቤተሰብ ግንኙነት ጥያቄዎች">&#128106; Family connection requests</span> <span class="pill" id="reqFamCount">0</span></h3>
+        <div class="fam-grid" id="reqFam"></div>
+        <p class="empty" id="reqFamEmpty" data-en="No family connection requests right now." data-am="አሁን የቤተሰብ ግንኙነት ጥያቄ የለም።" hidden>No family connection requests right now.</p>
+      </div>
+      <p class="empty" id="reqAllEmpty" data-en="&#127881; You're all caught up! No pending requests." data-am="&#127881; ሁሉንም አጠናቅቀዋል! ምንም በመጠበቅ ላይ ያለ ጥያቄ የለም።" hidden>&#127881; You're all caught up! No pending requests.</p>
+    </div>
+  </section>
+
+  <!-- ===== WHO LIKES YOU (premium) ===== -->
+  <section class="view" id="view-likes">
+    <div class="page__head">
+      <h1 data-en="&#128149; Who likes you" data-am="&#128149; ማን ወደዳችሁ">&#128149; Who likes you</h1>
+      <p data-en="Members who expressed interest in you — accept to reveal your full profile to each other." data-am="ፍላጎት የገለጹላችሁ አባላት — ሙሉ ፕሮፋይላችሁን ለመግለጥ ተቀበሉ።">Members who expressed interest in you — accept to reveal your full profile to each other.</p>
+    </div>
+    <div id="likesLocked" hidden></div>
+    <div class="profiles" id="likesGrid"></div>
+    <p class="empty" id="likesEmpty" data-en="No one has expressed interest yet. Keep your profile fresh and boost your Spotlight!" data-am="እስካሁን ማንም ፍላጎት አልገለጸም። ፕሮፋይልዎን ትኩስ ያድርጉ እና ስፖትላይትዎን ያጉሉ!" hidden>No one has expressed interest yet. Keep your profile fresh and boost your Spotlight!</p>
+  </section>
+
+  <!-- ===== PROFILE VISITORS (premium) ===== -->
+  <section class="view" id="view-visitors">
+    <div class="page__head">
+      <h1 data-en="&#128064; Who viewed your profile" data-am="&#128064; ፕሮፋይልዎን ማን ተመለከተ">&#128064; Who viewed your profile</h1>
+      <p data-en="See the members who recently checked out your profile." data-am="በቅርቡ ፕሮፋይልዎን የተመለከቱ አባላትን ይመልከቱ።">See the members who recently checked out your profile.</p>
+    </div>
+    <div id="visitorsLocked" hidden></div>
+    <div class="profiles" id="visitorsGrid"></div>
+    <p class="empty" id="visitorsEmpty" data-en="No profile views yet. Boost your Spotlight to get noticed!" data-am="እስካሁን ፕሮፋይል እይታ የለም። ለመታየት ስፖትላይትዎን ያጉሉ!" hidden>No profile views yet. Boost your Spotlight to get noticed!</p>
+  </section>
+
+  <!-- ===== MATCH OF THE DAY ===== -->
+  <section class="view" id="view-motd">
+    <div class="page__head">
+      <h1 data-en="&#128152; Match of the Day" data-am="&#128152; የዕለቱ ተዛማጅ">&#128152; Match of the Day</h1>
+      <p data-en="Every day we hand-pick one specially compatible member just for you. Come back tomorrow for a new one!" data-am="በየቀኑ ለእርስዎ ተስማሚ የሆነ አንድ አባል እንመርጣለን። ነገ ለአዲስ ተመለሱ!">Every day we hand-pick one specially compatible member just for you. Come back tomorrow for a new one!</p>
+    </div>
+    <div class="motd">
+      <div class="motd__countdown" id="motdCountdown" hidden>
+        <span data-en="Next match in" data-am="ቀጣይ ተዛማጅ በ">Next match in</span>
+        <b id="motdTimer">—</b>
+      </div>
+      <div class="motd__stage" id="motdStage"></div>
+      <p class="empty" id="motdEmpty" hidden data-en="No match available yet — complete your profile and preferences to unlock your daily match!" data-am="እስካሁን ተዛማጅ የለም — የዕለት ተዛማጅዎን ለመክፈት ፕሮፋይልዎንና ምርጫዎችዎን ያሟሉ!">No match available yet — complete your profile and preferences to unlock your daily match!</p>
+    </div>
+  </section>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <section class="view" id="view-admin">
+    <div class="admin">
+      <aside class="admin-side">
+        <div class="admin-side__brand">&#128736; <span data-en="Admin" data-am="አስተዳዳሪ">Admin</span></div>
+        <nav class="admin-side__nav">
+          <button class="admin-side__link is-active" data-sec="overview">&#128202; <span data-en="Overview" data-am="አጠቃላይ እይታ">Overview</span></button>
+          <button class="admin-side__link" data-sec="couples">&#128149; <span data-en="Couples" data-am="ጥንዶች">Couples</span></button>
+          <button class="admin-side__link" data-sec="matchmakers">&#129333; <span data-en="Matchmakers" data-am="አገናኞች">Matchmakers</span></button>
+          <button class="admin-side__link" data-sec="members">&#128101; <span data-en="Members" data-am="አባላት">Members</span></button>
+        </nav>
+      </aside>
+
+      <div class="admin-main">
+        <section class="admin-panel is-active" data-panel="overview">
+          <div class="admin-panel__head admin-panel__head--row">
+            <h2 data-en="Overview" data-am="አጠቃላይ እይታ">Overview</h2>
+            <button class="btn btn--danger btn--sm" id="adminResetBtn" data-en="↺ Reset demo data" data-am="↺ የማሳያ ውሂብ ዳግም አስጀምር">↺ Reset demo data</button>
+          </div>
+          <div class="pay-status" id="adminPayStatus"></div>
+          <div class="admin-stats" id="adminStats"></div>
+        </section>
+
+        <section class="admin-panel" data-panel="couples">
+          <div class="admin-panel__head"><h2 data-en="Couples &amp; matchmakers" data-am="ጥንዶችና አገናኞች">Couples &amp; matchmakers</h2>
+            <p data-en="Assign each couple to an available matchmaker who runs their sessions." data-am="እያንዳንዱን ጥንድ ክፍለ ጊዜያቸውን ለሚያካሂድ ተገኝ አገናኝ መድብ።">Assign each couple to an available matchmaker who runs their sessions.</p></div>
+          <div class="admin-list" id="adminCouples"></div>
+        </section>
+
+        <section class="admin-panel" data-panel="matchmakers">
+          <div class="admin-panel__head"><h2 data-en="Matchmakers" data-am="አገናኞች">Matchmakers</h2>
+            <p data-en="The middlemen who teach and host the Zoom sessions." data-am="የዙም ክፍለ ጊዜዎችን የሚያስተምሩና የሚያስተናግዱ አገናኞች።">The middlemen who teach and host the Zoom sessions.</p></div>
+          <form class="admin-mm-form" id="adminMmForm">
+            <input type="text" id="mmName" placeholder="Name" required />
+            <input type="email" id="mmEmail" placeholder="Email" required />
+            <input id="mmReligion" list="mmReligionList" placeholder="Religion" required /><datalist id="mmReligionList"></datalist>
+            <input type="password" id="mmPass" placeholder="Password (6+)" minlength="6" required />
+            <button type="submit" class="btn btn--primary btn--sm" data-en="Add matchmaker" data-am="አገናኝ ጨምር">Add matchmaker</button>
+          </form>
+          <div class="admin-list" id="adminMmList"></div>
+        </section>
+
+        <section class="admin-panel" data-panel="members">
+          <div class="admin-panel__head"><h2 data-en="Members" data-am="አባላት">Members</h2>
+            <p data-en="Search members and boost the ones you want to spotlight." data-am="አባላትን ይፈልጉ እና ማጉላት የሚፈልጓቸውን ያጉሉ።">Search members and boost the ones you want to spotlight.</p></div>
+          <input type="search" id="adminSearch" class="admin-search" placeholder="Search members…" />
+          <div class="admin-list" id="adminMemList"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIRTUAL DATE GAMES ===== -->
+  <!-- ===== APPOINTMENTS ===== -->
+  <section class="view" id="view-appointments">
+    <div class="page__head">
+      <h1 data-en="&#128197; Your appointments" data-am="&#128197; ቀጠሮዎችዎ">&#128197; Your appointments</h1>
+      <p data-en="When a match is made, your matchmaker arranges an in-person meeting. Your scheduled meetings appear here." data-am="ተዛማጅ ሲፈጠር አገናኝዎ የአካል ግንኙነት ቀጠሮ ያዘጋጃል። የተያዙ ቀጠሮዎችዎ እዚህ ይታያሉ።">When a match is made, your matchmaker arranges an in-person meeting. Your scheduled meetings appear here.</p>
+    </div>
+    <div id="courseSlot"></div>
+    <div class="appts" id="apptsList"></div>
+    <p class="empty" id="apptsEmpty" hidden data-en="No appointments yet. Once you're matched, your matchmaker will set one up." data-am="እስካሁን ቀጠሮ የለም። ተዛማጅ ሲፈጠር አገናኝዎ ያዘጋጃል።">No appointments yet.</p>
+  </section>
+
+  <!-- ===== MATCHMAKER DASHBOARD ===== -->
+  <section class="view" id="view-matchmaker">
+    <div class="page__head">
+      <h1 data-en="&#128100; Matchmaker dashboard" data-am="&#128100; የአገናኝ ዳሽቦርድ">&#128100; Matchmaker dashboard</h1>
+      <p id="mmSub" data-en="Couples chosen in your community. Set an in-person appointment for each." data-am="በማህበረሰብዎ የተመረጡ ጥንዶች። ለእያንዳንዱ የአካል ቀጠሮ ያዘጋጁ።">Couples chosen in your community. Set an in-person appointment for each.</p>
+    </div>
+    <div class="mm-sched" id="mmSched"></div>
+    <div class="mm" id="mmList"></div>
+    <p class="empty" id="mmEmpty" hidden data-en="No couples waiting right now." data-am="አሁን የሚጠብቁ ጥንዶች የሉም።">No couples waiting right now.</p>
+    <div id="mmCourses"></div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="view" id="view-contact">
+    <div class="page__head">
+      <h1 data-en="Contact Us" data-am="አግኙን">Contact Us</h1>
+      <p data-en="We'd love to hear from you." data-am="ከእርስዎ መስማት እንወዳለን።">We'd love to hear from you.</p>
+    </div>
+    <div class="contact">
+      <div class="contact__info">
+        <div class="contact__item"><span class="contact__ic">&#128205;</span><div><b data-en="Address" data-am="አድራሻ">Address</b><p>Bole Road, Addis Ababa, Ethiopia</p></div></div>
+        <div class="contact__item"><span class="contact__ic">&#9993;</span><div><b data-en="Email" data-am="ኢሜይል">Email</b><p>hello@entewawek.example</p></div></div>
+        <div class="contact__item"><span class="contact__ic">&#128222;</span><div><b data-en="Phone" data-am="ስልክ">Phone</b><p>+251 900 000 000</p></div></div>
+      </div>
+      <form class="card form contact__form" id="contactForm">
+        <div class="field"><label data-en="Your name" data-am="ስምዎ">Your name</label><input type="text" id="ctName" required /></div>
+        <div class="field"><label data-en="Email" data-am="ኢሜይል">Email</label><input type="email" id="ctEmail" required /></div>
+        <div class="field"><label data-en="Message" data-am="መልዕክት">Message</label><textarea id="ctMsg" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn--primary btn--full" data-en="Send Message" data-am="መልዕክት ላክ">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== CONNECTIONS ===== -->
+  <section class="view" id="view-connections">
+    <div class="page__head">
+      <h1 data-en="Family Connections" data-am="የቤተሰብ ግንኙነቶች">Family Connections</h1>
+      <p data-en="See other families, send a connection request, and once they accept you're connected." data-am="ሌሎች ቤተሰቦችን ይመልከቱ፣ የግንኙነት ጥያቄ ይላኩ፣ ሲቀበሉ ተገናኝተዋል።">See other families, send a connection request, and once they accept you're connected.</p>
+    </div>
+
+    <div class="conn2">
+      <div class="conn2__section" id="connIncomingWrap" hidden>
+        <h3 class="conn2__title"><span data-en="Requests to your family" data-am="ወደ ቤተሰብዎ የመጡ ጥያቄዎች">Requests to your family</span> <span class="pill" id="connIncomingCount">0</span></h3>
+        <div class="fam-grid" id="connIncoming"></div>
+      </div>
+      <div class="conn2__section" id="connConnectedWrap" hidden>
+        <h3 class="conn2__title" data-en="Connected families" data-am="የተገናኙ ቤተሰቦች">Connected families</h3>
+        <div class="fam-grid" id="connConnected"></div>
+      </div>
+      <div class="conn2__section">
+        <h3 class="conn2__title" data-en="Discover families" data-am="ቤተሰቦችን ያግኙ">Discover families</h3>
+        <div class="fam-grid" id="connDiscover"></div>
+        <p class="empty" id="connEmpty" data-en="No other families to connect with yet." data-am="እስካሁን የሚገናኙት ሌላ ቤተሰብ የለም።" hidden>No other families to connect with yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SIGN IN ===== -->
+  <section class="view" id="view-signin">
+    <div class="authpage">
+      <div class="authpage__art">
+        <div class="hero__heart hero__heart--art" aria-hidden="true"></div>
+        <div class="authpage__artcopy">
+          <span class="brand__mark brand__logo brand__logo--lg" aria-hidden="true"><svg viewBox="0 0 120 130" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M62 22 V44"/><path d="M45 96 V50 C45 45 47 43 53 43 C65 43 73 44 75 52 C77 60 75 70 75 78"/><path d="M31 67 H57"/><path d="M75 78 C75 71 83 69 88 74 C93 79 94 89 88 95 C82 101 73 98 71 90 C69 83 71 81 75 78 Z"/></svg></span>
+          <h2 data-en="Find the one, together with family." data-am="ከቤተሰብ ጋር ተስማሚዎን ያግኙ።">Find the one, together with family.</h2>
+          <p data-en="Sign in to see your matches, message families and manage your profile." data-am="ተዛማጆችዎን ለማየት፣ ከቤተሰቦች ጋር ለመወያየትና ፕሮፋይልዎን ለማስተዳደር ይግቡ።">Sign in to see your matches, message families and manage your profile.</p>
+        </div>
+      </div>
+      <div class="authpage__form">
+        <div class="authpage__card">
+          <div class="auth__brand"><h3 data-en="Welcome back" data-am="እንኳን ደህና መጡ">Welcome back</h3><p data-en="Sign in to your Family account" data-am="ወደ Family መለያዎ ይግቡ">Sign in to your Family account</p></div>
+          <form id="loginForm">
+            <div class="field"><label data-en="Email" data-am="ኢሜይል">Email</label><input type="email" id="lgEmail" required autocomplete="username" data-en-ph="you@email.com" data-am-ph="you@email.com" placeholder="you@email.com" /></div>
+            <div class="field"><label data-en="Password" data-am="የይለፍ ቃል">Password</label><input type="password" id="lgPassword" required autocomplete="current-password" data-en-ph="Your password" data-am-ph="የይለፍ ቃልዎ" placeholder="Your password" /></div>
+            <button type="submit" class="btn btn--primary btn--full" data-en="Sign In" data-am="ግባ">Sign In</button>
+            <p class="auth__err" id="authErr" hidden></p>
+          </form>
+          <p class="auth__alt"><span data-en="New to Family?" data-am="አዲስ ነዎት?">New to Family?</span> <a data-view="create" data-en="Create a profile" data-am="ፕሮፋይል ይፍጠሩ">Create a profile</a></p>
+          <div class="demo-box">
+            <div class="demo-box__title" data-en="&#128075; Try a demo account" data-am="&#128075; የማሳያ መለያ ይሞክሩ">&#128075; Try a demo account</div>
+            <div class="demo-accts">
+              <button type="button" class="demo-acct" data-demo-email="ananya@entewawek.demo" data-demo-pass="password123">
+                <span class="demo-acct__badge demo-acct__badge--prem">&#128081; <span data-en="Premium" data-am="ፕሪሚየም">Premium</span></span>
+                <span class="demo-acct__email">ananya@entewawek.demo</span>
+                <span class="demo-acct__use" data-en="Use this" data-am="ይህን ተጠቀም">Use this</span>
+              </button>
+              <button type="button" class="demo-acct" data-demo-email="rohan@entewawek.demo" data-demo-pass="password123">
+                <span class="demo-acct__badge">&#9734; <span data-en="Free" data-am="ነጻ">Free</span></span>
+                <span class="demo-acct__email">rohan@entewawek.demo</span>
+                <span class="demo-acct__use" data-en="Use this" data-am="ይህን ተጠቀም">Use this</span>
+              </button>
+            </div>
+            <div class="demo-box__pass"><span data-en="Password for both:" data-am="ለሁለቱም የይለፍ ቃል፦">Password for both:</span> <b>password123</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CREATE PROFILE (wizard) ===== -->
+  <section class="view" id="view-create">
+    <div class="wiz">
+      <div class="wiz__head">
+        <h1 data-en="Create your profile" data-am="ፕሮፋይልዎን ይፍጠሩ">Create your profile</h1>
+        <p class="pledge" data-en="In the name of God — seeking a life partner, I complete the questions below truthfully and sincerely." data-am="በእግዚአብሔር ስም — የትዳር አጋር ፈላጊ ሆኜ ከዚህ በታች ያሉትን ጥያቄዎች በእውነትና በቅንነት እሞላለሁ።">In the name of God — seeking a life partner, I complete the questions below truthfully and sincerely.</p>
+        <div class="wiz__progress"><div class="wiz__bar" id="wizBar"></div></div>
+        <div class="wiz__meta"><span class="wiz__steplabel" id="wizStepLabel"></span><span class="wiz__pct" id="wizPct"></span></div>
+        <div class="wiz__dots" id="wizDots"></div>
+        <p class="wiz__draft" id="wizDraftNote" hidden>&#128190; <span data-en="Draft restored." data-am="ረቂቅ ተመልሷል።">Draft restored.</span> <a href="#" id="wizClearDraft" data-en="Start fresh" data-am="ከመጀመሪያ ጀምር">Start fresh</a></p>
+      </div>
+      <form id="registerForm">
+        <div id="detailForm"></div>
+        <fieldset class="fs" id="wizPhotoStep">
+          <legend><span data-en="Photo &amp; finish" data-am="ፎቶ እና ማጠናቀቅ">Photo &amp; finish</span></legend>
+          <div class="photofield photofield--lg">
+            <div class="photofield__preview" id="rgPhotoPreview">&#128247;</div>
+            <div>
+              <label class="btn btn--ghost btn--sm"><span data-en="Upload profile photo" data-am="የፕሮፋይል ፎቶ ይስቀሉ">Upload profile photo</span><input type="file" id="rgPhoto" accept="image/*" hidden /></label>
+              <small class="photofield__hint" data-en="Optional &middot; JPG/PNG, up to 4MB" data-am="አማራጭ &middot; JPG/PNG፣ እስከ 4MB">Optional &middot; JPG/PNG, up to 4MB</small>
+            </div>
+          </div>
+          <div class="field"><label data-en="Avatar accent" data-am="የምስል ቀለም">Avatar accent</label><div class="swatches" id="rgSwatches"></div></div>
+        </fieldset>
+        <div class="wiz__nav">
+          <button type="button" class="btn btn--ghost" id="wizBack" data-en="&#8592; Back" data-am="&#8592; ተመለስ">&#8592; Back</button>
+          <button type="button" class="btn btn--primary" id="wizNext" data-en="Next &#8594;" data-am="ቀጣይ &#8594;">Next &#8594;</button>
+          <button type="submit" class="btn btn--primary" id="wizSubmit" hidden data-en="&#127881; Publish My Profile" data-am="&#127881; ፕሮፋይሌን አትም">&#127881; Publish My Profile</button>
+        </div>
+        <p class="form__hint"><span data-en="Already a member?" data-am="አባል ነዎት?">Already a member?</span> <a data-view="signin" data-en="Sign in here" data-am="እዚህ ይግቡ">Sign in here</a></p>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand"><span class="brand__mark brand__mark--geez" aria-hidden="true">ቤ</span><span class="brand__name" data-en="Family" data-am="ቤተሰብ">Family</span><p data-en="Bringing hearts and families together, one meaningful match at a time." data-am="ልቦችንና ቤተሰቦችን በአንድ ትርጉም ባለው ተዛማጅ አንድ ላይ እናገናኛለን።">Bringing hearts and families together, one meaningful match at a time.</p></div>
+      <div class="footer__cols">
+        <div><h4 data-en="Explore" data-am="ያስሱ">Explore</h4><a data-view="matches" data-en="Matches" data-am="ተዛማጆች">Matches</a><a data-view="mymatch" data-en="My Match" data-am="የኔ ተዛማጅ">My Match</a><a data-view="family" data-en="My Family" data-am="ቤተሰቤ">My Family</a><a data-view="connections" data-en="Connections" data-am="ግንኙነቶች">Connections</a></div>
+        <div><h4 data-en="Account" data-am="መለያ">Account</h4><a data-view="signin" data-en="Sign In" data-am="ግባ">Sign In</a><a data-view="create" data-en="Create Profile" data-am="ፕሮፋይል ፍጠር">Create Profile</a></div>
+        <div><h4 data-en="Support" data-am="ድጋፍ">Support</h4><a data-view="help" data-en="Help Center" data-am="የእገዛ ማዕከል">Help Center</a><a data-view="privacy" data-en="Privacy" data-am="ግላዊነት">Privacy</a><a data-view="contact" data-en="Contact" data-am="አግኙን">Contact</a></div>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <p>&copy; <span id="year"></span> Family. <span data-en="Made with &#10084; for families everywhere." data-am="ለቤተሰቦች ሁሉ በ&#10084; የተሰራ።">Made with &#10084; for families everywhere.</span></p>
+    </div>
+  </footer>
+
+  <!-- ===== Profile Modal ===== -->
+  <div class="modal" id="profileModal" hidden><div class="modal__overlay" data-close></div><div class="modal__panel" id="modalPanel"></div></div>
+
+  <!-- ===== Chat Widget ===== -->
+  <div class="chat" id="chat" hidden>
+    <div class="chat__panel" id="chatPanel" hidden>
+      <div class="chat__header">
+        <button class="chat__back" id="chatBack" hidden aria-label="Back">&#8592;</button>
+        <div class="chat__titlewrap">
+          <div class="chat__title" id="chatTitle" data-en="Messages" data-am="መልዕክቶች">Messages</div>
+          <div class="chat__status" id="chatStatus" hidden></div>
+        </div>
+        <button class="chat__close" id="chatClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="chat__list" id="chatList"></div>
+      <div class="chat__thread" id="chatThread" hidden>
+        <div class="chat__messages" id="chatMessages"></div>
+        <div class="chat__typing" id="chatTyping" hidden><span class="dot"></span><span class="dot"></span><span class="dot"></span> <em id="typingName">typing</em></div>
+        <div class="chat__suggest" id="chatSuggest" hidden></div>
+        <form class="chat__compose" id="chatCompose">
+          <button type="button" class="chat__ai" id="chatAiBtn" title="Suggest an icebreaker" aria-label="Suggest an icebreaker">&#10024;</button>
+          <input type="text" id="chatInput" data-en-ph="Type a message..." data-am-ph="መልዕክት ይጻፉ..." placeholder="Type a message..." autocomplete="off" />
+          <button type="submit" class="btn btn--primary btn--sm" data-en="Send" data-am="ላክ">Send</button>
+        </form>
+      </div>
+    </div>
+    <button class="chat__fab" id="chatFab" aria-label="Open messages">&#128172;<span class="badge badge--float" id="fabBadge" hidden>0</span></button>
+  </div>
+
+  <!-- ===== Edit Profile Modal ===== -->
+  <div class="modal" id="editModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__panel modal__panel--sm">
+      <button class="mp__close" data-close aria-label="Close">&times;</button>
+      <div class="editp">
+        <h3 class="editp__title" data-en="Edit your profile" data-am="ፕሮፋይልዎን ያስተካክሉ">Edit your profile</h3>
+        <form id="editForm">
+          <div class="photofield">
+            <div class="photofield__preview" id="epPhotoPreview">&#128100;</div>
+            <div><label class="btn btn--ghost btn--sm"><span data-en="Change photo" data-am="ፎቶ ይቀይሩ">Change photo</span><input type="file" id="epPhoto" accept="image/*" hidden /></label><small class="photofield__hint" data-en="JPG/PNG, up to 4MB" data-am="JPG/PNG፣ እስከ 4MB">JPG/PNG, up to 4MB</small></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label data-en="Full name" data-am="ሙሉ ስም">Full name</label><input type="text" id="epName" required /></div>
+            <div class="field"><label data-en="Age" data-am="ዕድሜ">Age</label><input type="number" id="epAge" min="18" max="99" required /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label data-en="Registering as" data-am="የሚመዘገቡት እንደ">Registering as</label><select id="epGender"><option value="Female" data-en="Bride" data-am="ሙሽሪት">Bride</option><option value="Male" data-en="Groom" data-am="ሙሽራ">Groom</option></select></div>
+            <div class="field"><label data-en="Profession" data-am="ሙያ">Profession</label><input type="text" id="epProfession" required /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label data-en="City" data-am="ከተማ">City</label><input type="text" id="epCity" required /></div>
+            <div class="field"><label data-en="Community" data-am="ማህበረሰብ">Community</label><input type="text" id="epCommunity" /></div>
+          </div>
+          <div class="field"><label data-en="About you" data-am="ስለ እርስዎ">About you</label><textarea id="epAbout" rows="3"></textarea></div>
+          <div class="field"><label data-en="Avatar accent" data-am="የምስል ቀለም">Avatar accent</label><div class="swatches" id="epSwatches"></div></div>
+          <div class="field">
+            <label data-en="Photo gallery (up to 5)" data-am="የፎቶ ማዕከል (እስከ 5)">Photo gallery (up to 5)</label>
+            <small class="photofield__hint" data-en="Only your main photo shows first. Your gallery is visible after someone you approve unlocks your profile." data-am="መጀመሪያ ዋና ፎቶዎ ብቻ ይታያል። ማዕከልዎ የሚታየው ያፀደቁት ሰው ፕሮፋይልዎን ሲከፍት ነው።">Only your main photo shows first. Your gallery is visible after someone you approve unlocks your profile.</small>
+            <div class="gallery-edit" id="epGallery"></div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" data-en="Save Changes" data-am="ለውጦችን አስቀምጥ">Save Changes</button>
+        </form>
+        <div class="verify-box" id="verifyBox">
+          <div class="verify-box__head"><span class="verify-box__ic">&#128737;&#65039;</span><div><b data-en="Verify your profile" data-am="ፕሮፋይልዎን ያረጋግጡ">Verify your profile</b><small data-en="Upload a photo of your ID to earn a verified badge (Premium). Your ID is kept private and never shown." data-am="የተረጋገጠ ምልክት ለማግኘት የመታወቂያዎን ፎቶ ይስቀሉ (ፕሪሚየም)። መታወቂያዎ በሚስጥር ይጠበቃል፣ ፈጽሞ አይታይም።">Upload a photo of your ID to earn a verified badge (Premium). Your ID is kept private and never shown.</small></div></div>
+          <div class="verify-box__actions" id="verifyActions"></div>
+        </div>
+        <div class="editp__danger">
+          <div><b data-en="Delete profile" data-am="ፕሮፋይል ሰርዝ">Delete profile</b><small data-en="Permanently remove your account, family, connections and messages." data-am="መለያዎን፣ ቤተሰብዎን፣ ግንኙነቶችዎን እና መልዕክቶችዎን በቋሚነት ያስወግዳል።">Permanently remove your account, family, connections and messages.</small></div>
+          <button class="btn btn--danger btn--sm" id="deleteProfileBtn" data-en="Delete" data-am="ሰርዝ">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Email verification modal ===== -->
+  <div class="modal" id="verifyModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__panel modal__panel--sm">
+      <button class="mp__close" data-close aria-label="Close">&times;</button>
+      <div class="verifye">
+        <div class="verifye__ic">&#128231;</div>
+        <h3 data-en="Verify your email" data-am="ኢሜይልዎን ያረጋግጡ">Verify your email</h3>
+        <p data-en="We sent a 6-digit code to" data-am="የ6-አሃዝ ኮድ ልከናል ወደ">We sent a 6-digit code to</p>
+        <p class="verifye__email" id="verifyEmail"></p>
+        <form id="verifyForm">
+          <input type="text" id="verifyCode" class="verifye__code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required />
+          <div class="auth__err" id="verifyErr" hidden></div>
+          <button type="submit" class="btn btn--primary btn--full" data-en="Verify &amp; continue" data-am="አረጋግጥ እና ቀጥል">Verify &amp; continue</button>
+        </form>
+        <p class="verifye__resend">
+          <span data-en="Didn't get it?" data-am="አልደረሰዎትም?">Didn't get it?</span>
+          <a href="#" id="verifyResend" data-en="Resend code" data-am="ኮድ እንደገና ላክ">Resend code</a>
+        </p>
+        <p class="verifye__hint" data-en="Check your spam folder if it doesn't arrive within a minute." data-am="በአንድ ደቂቃ ውስጥ ካልደረሰ የspam አቃፊዎን ይመልከቱ።">Check your spam folder if it doesn't arrive within a minute.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Membership subscription modal ===== -->
+  <div class="modal" id="subModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__panel modal__panel--sm">
+      <button class="mp__close" data-close aria-label="Close">&times;</button>
+      <div class="sub">
+        <div class="sub__ic">&#128081;</div>
+        <h3 data-en="Choose your plan" data-am="ዕቅድዎን ይምረጡ">Choose your plan</h3>
+        <p id="subStatus" class="sub__status"></p>
+        <div class="tiers" id="tierList"></div>
+        <div class="auth__err" id="subErr" hidden></div>
+        <p class="verifye__hint" data-en="Cancel anytime. Billed monthly." data-am="በማንኛውም ጊዜ ይሰርዙ። በየወሩ ይከፈላል።">Cancel anytime. Billed monthly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Toast ===== -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/data.js?v=46"></script>
+  <script src="js/i18n.js?v=46"></script>
+  <script src="js/countries.js?v=46"></script>
+  <script src="js/formschema.js?v=46"></script>
+  <script src="js/api.js?v=46"></script>
+  <script src="js/app.js?v=46"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ---- Gate: build the app and run the functional + security suites ----
+  test:
+    name: Build & test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: family
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/family
+      JWT_SECRET: ci-test-secret
+      PORT: "4500"
+      BASE_URL: http://127.0.0.1:4500
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install server dependencies
+        run: npm ci
+
+      - name: Build React client
+        run: cd client && npm ci && npm run build
+
+      - name: Install test tools
+        run: |
+          npm install -g newman
+          npm install playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start server
+        run: |
+          node server/server.js > server.log 2>&1 &
+          echo $! > server.pid
+          for i in $(seq 1 30); do
+            curl -sf "$BASE_URL/api/health" && break
+            sleep 1
+          done
+          curl -sf "$BASE_URL/api/health" || (echo "server did not start" && cat server.log && exit 1)
+
+      - name: API + authorization tests (Newman)
+        run: newman run tests/api.postman_collection.json
+
+      - name: End-to-end tests (Playwright)
+        run: node tests/e2e.playwright.mjs
+
+      - name: Security baseline (ZAP-style DAST)
+        run: node tests/security.scan.mjs
+
+      - name: Load test (k6, informational)
+        continue-on-error: true
+        run: |
+          curl -sSL https://github.com/grafana/k6/releases/download/v0.49.0/k6-v0.49.0-linux-amd64.tar.gz | tar xz
+          ./k6-v0.49.0-linux-amd64/k6 run tests/load.k6.js
+
+      - name: Stop server
+        if: always()
+        run: kill "$(cat server.pid)" 2>/dev/null || true
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: tests/report/
+          if-no-files-found: ignore
+
+  # ---- Bonus: a real OWASP ZAP baseline scan (informational, never blocks) ----
+  zap:
+    name: OWASP ZAP baseline
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: family
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/family
+      JWT_SECRET: ci-test-secret
+      PORT: "4500"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: cd client && npm ci && npm run build
+      - name: Start server (bound to all interfaces)
+        run: |
+          node server/server.js > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4500/api/health && break; sleep 1; done
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          # 172.17.0.1 is the Docker bridge gateway → reaches the host server.
+          target: "http://172.17.0.1:4500"
+          fail_action: false
+          allow_issue_writing: false
+          cmd_options: "-a -T 3"

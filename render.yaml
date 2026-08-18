@@ -1,0 +1,31 @@
+# Render blueprint — one-click deploy of the whole app (frontend + API +
+# WebSocket) on Render's FREE web service, using a FREE Neon Postgres database.
+#
+# Why Neon (not Render's free Postgres): Render's free database is deleted after
+# ~90 days, so it isn't safe for production. Neon's free tier is durable.
+#
+# Deploy: render.com → New → Blueprint → pick this repo. When prompted, paste
+# your Neon connection string as DATABASE_URL (see DEPLOY.md for where to get it).
+
+services:
+  - type: web
+    name: family
+    runtime: node
+    plan: free                      # free tier: sleeps after ~15 min idle
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL           # paste your Neon (pooled) connection string
+        sync: false
+      - key: JWT_SECRET             # random, generated once and kept stable
+        generateValue: true
+      - key: CLOUDINARY_URL         # durable photo uploads (free) — see DEPLOY.md
+        sync: false
+      - key: PAYPAL_ENV             # sandbox until you switch to live keys
+        value: sandbox
+      - key: PAYPAL_CLIENT_ID       # set in the dashboard when ready (optional)
+        sync: false
+      - key: PAYPAL_SECRET
+        sync: false
