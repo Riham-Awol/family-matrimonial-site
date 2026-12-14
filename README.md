@@ -1,5 +1,14 @@
-# 💍 Entewawek — Matrimonial Website (Full-Stack)
+<div align="center">
 
+# Entewawek 💍
+
+**Two families. Two hearts. One future. A matrimonial platform built around family, faith, values and culture.**
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+
+</div>
+
+---
 A modern, animated matrimonial platform that goes beyond simple matchmaking.
 Find a compatible match with **preference-based scoring**, chat in **real time**,
 build a rich **family profile** with photos and professions, and **connect your
